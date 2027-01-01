@@ -1,0 +1,13 @@
+name = "Beyond the Workshop"
+author = "559fhc55"
+version = "0.1.0-alpha.1"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "2f1c78fd2379fe57581f31ef6f727d44acae9ea1bdd346dc287bae9fd4f4c1ca"
+
+[versions]
+minecraft = "1.21.1"
+neoforge = "21.1.247"
