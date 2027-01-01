@@ -78,6 +78,8 @@
 
 ## 7. 反馈材料
 
+测试完成后请按 [Alpha 测试结果记录模板](alpha-test-results-template.md)整理结果。
+
 出现问题时，保留：
 - `logs/latest.log`
 - `crash-reports/` 中对应报告（如果生成）
