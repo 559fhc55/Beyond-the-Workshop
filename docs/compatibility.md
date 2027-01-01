@@ -3,10 +3,18 @@
 ## 目标基线
 
 - Minecraft Java Edition：1.21.1
-- Mod loader：NeoForge（具体构建号待锁定）
+- Mod loader：NeoForge 21.1.247（Alpha 测试构建，实际运行兼容性仍待验证）
 - Java：21
 - 客户端：Windows/Linux 等目标平台按实际测试记录
 - 服务端：先验证 NeoForge 原生服务端，再验证 Arclight 对应构建
+
+## Alpha 0.1.0-alpha.1 当前验证状态
+
+- GitHub Actions 已成功初始化 Packwiz、锁定文件版本并导出 Modrinth `.mrpack`。
+- Packwiz 索引包含 9 个模组元数据：8 个明确指定的项目版本，以及自动解析出的 Lithostitched 依赖。
+- 同一 CI 还对 Linux shell 脚本做了语法检查，并将 Windows/Linux 服务端安装引导脚本打包。
+- 这些是**构建与文件层面的验证**，不是 Minecraft 客户端启动、存档创建或专用服务器运行测试。
+- Sable 的作者说明其大量使用 Mixin、侵入性较强且可能与其他模组冲突；Alpha 应先只测试当前小型组合，遇到 Mixin 冲突时先缩小复现范围。
 
 ## 验证层级
 
