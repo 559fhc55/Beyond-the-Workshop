@@ -37,15 +37,15 @@ jobs:
 
       - name: Install Packwiz CLI
         run: |
-          go install github.com/packwiz/packwiz@latest
+          go install github.com/packwiz/packwiz@170b22d785959dda5876b54b7f16e1b807a57fb6
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
           "$(go env GOPATH)/bin/packwiz" --help
 
       - name: Validate shell scripts
         run: |
-          bash -n scripts/build-alpha.sh
-          bash -n server/alpha/install-linux.sh
-          bash -n server/alpha/start-linux.sh
+          for script in scripts/build-alpha.sh server/alpha/install-linux.sh server/alpha/start-linux.sh; do
+            bash -n "$script"
+          done
 
       - name: Build pinned Alpha modpack
         run: bash scripts/build-alpha.sh
