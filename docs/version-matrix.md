@@ -1,6 +1,6 @@
 # 技术版本锁定矩阵
 
-> 状态：待核心模组文件核验；此文件是决策记录，不代表已经完成安装或测试。
+> 状态：核心模组文件初筛已开始；NeoForge 精确构建号仍未锁定。此表不代表这些模组已在同一实例中完成测试。
 
 ## 当前确定项
 
@@ -10,29 +10,48 @@
 | Java Runtime | 21，64 位 | 已确定 | 客户端与服务端统一使用 Java 21 |
 | Mod Loader | NeoForge | 已确定 | 不混用 Fabric、Quilt 或 Forge 文件 |
 | NeoForge | 21.1.x | **未锁定** | 必须由核心模组的真实发布文件交集决定 |
-| Packwiz | 当前官方 CLI | 待本地初始化 | 生成 pack.toml / index.toml 后纳入版本控制 |
+| Packwiz | 官方 CLI | 待本地初始化 | 生成 pack.toml / index.toml 后纳入版本控制 |
 | 客户端格式 | Modrinth .mrpack | 目标格式 | 导出后在干净实例导入测试 |
 | 服务端基线 | NeoForge 原生服务端 | 已确定 | Arclight 只作为后续实验分支 |
+
+## 已找到的核心候选文件
+
+以下文件均已找到对应的 Minecraft 1.21.1 NeoForge 正式发布页面。**“找到文件”不等于“完成兼容性测试”**，也不代表已下载或已安装。
+
+| 项目 | 候选版本 | Minecraft / Loader | 文件页面 | 当前判断 |
+|---|---|---|---|---|
+| Create | 6.0.10 | 1.21.1 / NeoForge | [CurseForge 文件](https://www.curseforge.com/minecraft/mc-mods/create/files/7963363) | 核心候选；依赖和 NeoForge 最低构建待核验 |
+| Create Aeronautics | 1.3.3 | 1.21.1 / NeoForge | [Modrinth 文件](https://modrinth.com/mod/create-aeronautics/version/demX2roU) | 核心候选；Create 精确兼容范围待核验 |
+| Farmer's Delight | 1.3.5 | 1.21.1 / NeoForge | [CurseForge 文件](https://www.curseforge.com/minecraft/mc-mods/farmers-delight/files/10755008) | 核心候选；项目关系页当前显示无必需依赖 |
+| Realistic Tectonics | 0.1.1 | 1.21.1 / NeoForge | [CurseForge 文件](https://www.curseforge.com/minecraft/mc-mods/realistic-tectonics/files/9385643) | 实验性地形候选；许可、依赖、性能和运行侧仍待核验 |
+
+### 版本与许可注意事项
+
+- Create 6.0.10 的 1.21.1 NeoForge 文件名为 create-1.21.1-6.0.10.jar，项目采用 Create Mod License；重新分发前必须遵守该许可。
+- Create Aeronautics 1.3.3 采用 Simulated Project License。必须检查许可原文和整合包分发条款；本项目暂时只记录官方平台下载来源。
+- Farmer's Delight 1.3.5 采用 MIT License，项目关系页显示没有必需依赖。
+- Realistic Tectonics 0.1.1 是较新的 1.21.1 NeoForge 发布。由于尚未核实其许可与完整依赖信息，当前不得将其标记为可重新分发或稳定收录。
+- 模组文件本身没有在当前资料中给出足以锁定全局 NeoForge build 的统一要求；不得从某个模组版本号推断最低 NeoForge build。
 
 ## NeoForge 构建号选择规则
 
 不能仅凭“最新”或其他整合包使用的版本号锁定 NeoForge。按以下顺序处理：
 
-1. 核验 Create 对应 Minecraft 1.21.1 的 NeoForge 文件和最低加载器要求。
-2. 核验 Create: Aeronautics 对应文件及其对 Create、NeoForge 的依赖约束。
-3. 核验 Farmer's Delight 的 NeoForge 1.21.1 文件。
-4. 核验首批必须纳入的地形生成器及其依赖。
-5. 选择能满足上述核心文件要求的共同 NeoForge 构建；若存在多个可用版本，优先选择核心模组均已在该构建上验证、且没有必须追逐最新版本的理由的构建。
-6. 记录每个官方文件页面、文件版本、发布时间、依赖约束和测试结果。
+1. 获取 Create 6.0.10、Create Aeronautics 1.3.3、Farmer's Delight 1.3.5 的实际元数据和依赖范围。
+2. 核验首批必须纳入的地形生成器及其依赖、许可和服务端运行要求。
+3. 核验首批性能模组（ModernFix、FerriteCore、Embeddium 等）对 NeoForge 的版本约束。
+4. 选择能满足所有必选文件要求的共同 NeoForge 构建；若存在多个可用版本，优先选择经过核心组合实测的版本。
+5. 在客户端与原生服务端均完成冷启动、创建世界、登录和基础玩法测试后，才将该 build 标记为 locked。
+6. 记录每个官方文件页面、文件版本、发布时间、依赖约束、SHA-256 和测试结果。
 7. 锁定后，任何升级都必须经过完整回归测试并更新本文件。
 
 ## 核心模组核验表
 
 | 项目 | 必须核验 | 当前状态 |
 |---|---|---|
-| Create | 1.21.1 NeoForge 文件、依赖、最低 NeoForge build | 待核验 |
-| Create: Aeronautics | 1.21.1 NeoForge 文件、Create 版本约束、依赖 | 待核验 |
-| Farmer's Delight | 1.21.1 NeoForge 文件及依赖 | 待核验 |
+| Create 6.0.10 | 1.21.1 NeoForge 文件、依赖、最低 NeoForge build、许可 | 文件已找到；其余待核验 |
+| Create Aeronautics 1.3.3 | Create 精确版本约束、依赖、许可、客户端/服务端行为 | 文件已找到；其余待核验 |
+| Farmer's Delight 1.3.5 | NeoForge build、依赖、许可 | 文件已找到；依赖页显示无必需依赖 |
 | ReTerraForged / Realistic Tectonics / Tectonic | 每个候选分别核验；最终只选一个主地形生成器 | 待核验 |
 | ModernFix / FerriteCore | 加载器版本、依赖和与核心组合的启动测试 | 待核验 |
 | Embeddium | NeoForge 1.21.1 文件及渲染栈冲突检查 | 待核验 |
