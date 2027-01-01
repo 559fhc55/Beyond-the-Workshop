@@ -2,7 +2,7 @@
 
 一个面向 Minecraft Java Edition 的大型 NeoForge 整合包项目，围绕**探险、生存、建筑、农业、机械自动化与多人社区**展开。
 
-> 当前阶段：**P1 Alpha 核心原型已构建，等待实际客户端与服务器运行测试**。当前 Alpha 仅包含 9 个锁定模组元数据文件，不是完整整合包。
+> 当前阶段：**P1 Alpha 核心原型已构建并发布，等待实际客户端与服务器运行测试**。当前 Alpha 仅包含 9 个锁定模组元数据文件，不是完整整合包。
 
 ## 项目目标
 
@@ -62,7 +62,7 @@ Beyond-the-Workshop/
 
 采用 Packwiz 管理模组版本与运行侧元数据，主要客户端格式为 Modrinth `.mrpack`，服务端提供独立安装引导包。Alpha 0.1.0-alpha.1 已成功导出客户端包，并提供 Windows/Linux 原生 NeoForge 服务端安装脚本。
 
-**获取 Alpha 测试包：** [打开最新 Alpha 构建记录](https://github.com/559fhc55/Beyond-the-Workshop/actions/runs/53095150552)，在 Artifacts 区域下载 `Beyond-the-Workshop-0.1.0-alpha.1`。该 Artifact 同时包含 `.mrpack`、SHA-256 文件和服务器引导 ZIP，保留 30 天（截至 2027-01-31）。
+**获取 Alpha 测试包：** [下载 GitHub Alpha Pre-release 0.1.0-alpha.1](https://github.com/559fhc55/Beyond-the-Workshop/releases/tag/v0.1.0-alpha.1)。附件包含客户端 `.mrpack`、SHA-256 校验文件和 Windows/Linux 服务端引导 ZIP。也可查看[对应构建记录](https://github.com/559fhc55/Beyond-the-Workshop/actions/runs/53095503324)。
 
 注意：CI 构建通过不代表 Minecraft 已在真实电脑上启动成功。Alpha 尚未完成单人世界、专用服务器或性能实测；详见 [Alpha 测试计划](docs/alpha-test-plan.md)。第三方 JAR 不会在未经许可的情况下重新上传到本仓库。
 
