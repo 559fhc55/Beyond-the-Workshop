@@ -10,7 +10,7 @@
 - 规划 Modrinth .mrpack 客户端包、独立服务端部署包和 GitHub Releases 交付。
 - 补充模组许可审核、版本锁定、客户端/服务端运行侧、性能门槛和自动化构建要求。
 - 建立 Packwiz 工作区说明、模组审核 CSV、技术版本矩阵和清单元数据校验脚本。
-- 增加 GitHub Actions 工作流，在模组清单或校验脚本变化时执行自动检查。
+- 增加 GitHub Actions 工作流，在模组清单或校验脚本变化时执行自动检查；修正 URL 校验规则后，最新一次工作流运行通过。
 - 增加首批核心模组候选文件记录：Create 6.0.10、Create Aeronautics 1.3.3、Farmer's Delight 1.3.5、Realistic Tectonics 0.1.8。
 
 ### Changed
