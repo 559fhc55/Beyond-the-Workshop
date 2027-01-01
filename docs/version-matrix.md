@@ -1,6 +1,6 @@
 # 技术版本锁定矩阵
 
-> 状态：核心模组文件初筛已开始；NeoForge 精确构建号仍未锁定。此表不代表这些模组已在同一实例中完成测试。
+> 状态：Alpha 0.1.0-alpha.1 的文件清单、Packwiz 索引和 NeoForge 21.1.247 已锁定并由 CI 构建成功；尚未完成 Minecraft 客户端/专用服务器的实际启动测试。
 
 ## 当前确定项
 
@@ -26,7 +26,7 @@ Alpha 0.1.0-alpha.1 的 `pack.toml` 固定 Minecraft 1.21.1 / NeoForge 21.1.247�
 
 | 项目 | 候选版本 | Minecraft / Loader | 文件页面 | 当前判断 |
 |---|---|---|---|---|
-| Create | 6.0.10 | 1.21.1 / NeoForge | [CurseForge 文件](https://www.curseforge.com/minecraft/mc-mods/create/files/7963363) | 核心候选；依赖和 NeoForge 最低构建待核验 |
+| Create | 6.0.10 | 1.21.1 / NeoForge | [Modrinth 文件](https://modrinth.com/mod/create/version/UjX6dr61) | Alpha 已固定；待游戏测试 |
 | Create Aeronautics | 1.3.3 | 1.21.1 / NeoForge | [Modrinth 文件](https://modrinth.com/mod/create-aeronautics/version/demX2roU) | 核心候选；Create 精确兼容范围待核验 |
 | Farmer's Delight | 1.3.5 | 1.21.1 / NeoForge | [Modrinth 文件](https://modrinth.com/mod/farmers-delight/version/xd71usVs) | Alpha 已固定；仍待运行测试 |
 | Tectonic | 3.0.28 | 1.21.1 / NeoForge | [Modrinth 文件](https://modrinth.com/mod/tectonic/version/n4iyW7aB) | Alpha 地形基线；待生成世界测试 |
@@ -49,7 +49,7 @@ Alpha 0.1.0-alpha.1 的 `pack.toml` 固定 Minecraft 1.21.1 / NeoForge 21.1.247�
 2. 核验首批必须纳入的地形生成器及其依赖、许可和服务端运行要求。
 3. 核验首批性能模组（ModernFix、FerriteCore、Embeddium 等）对 NeoForge 的版本约束。
 4. 选择能满足所有必选文件要求的共同 NeoForge 构建；若存在多个可用版本，优先选择经过核心组合实测的版本。
-5. 在客户端与原生服务端均完成冷启动、创建世界、登录和基础玩法测试后，才将该 build 标记为 locked。
+5. 当前 Alpha 已将 21.1.247 固定为测试构建；只有客户端与原生服务端均完成冷启动、创建世界、登录和基础玩法测试后，才可将其升级为稳定版兼容基线。
 6. 记录每个官方文件页面、文件版本、发布时间、依赖约束、SHA-256 和测试结果。
 7. 锁定后，任何升级都必须经过完整回归测试并更新本文件。
 
