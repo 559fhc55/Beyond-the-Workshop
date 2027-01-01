@@ -2,7 +2,13 @@
 
 ## 当前状态
 
-本文是部署规划，不是可直接照做的完整安装教程。正式服务器包发布后，会补充精确构建号、启动脚本和配置文件。
+已提供 Alpha 0.1.0-alpha.1 的 Windows/Linux 专用服务器安装引导脚本，位于 [`server/alpha/`](../server/alpha/)。可先用于小规模测试服安装，但**尚未在真实机器上执行验证**，不应视为正式服务器发行版。
+
+- 目标为 Minecraft 1.21.1、NeoForge 21.1.247、Java 21。
+- 脚本从 NeoForged Maven 下载服务器安装器，从官方 Packwiz Installer Bootstrap 和项目固定提交读取服务器/通用模组清单。
+- 仅下载 `both` / `server` 运行侧；Embeddium 等客户端专用项不会安装进专用服务器。
+- 引导 ZIP 不包含第三方模组 JAR，避免未经授权重新分发。
+- 详细步骤见 [Alpha 专用服务器安装说明](../server/alpha/README.md)。
 
 ## 目标
 
@@ -19,6 +25,15 @@
 - 玩家私人建设空间；
 - 聊天管理与基础反滥用措施；
 - 定期备份、恢复演练和版本回退。
+
+## Alpha 首次测试步骤
+
+1. 解压 Actions Artifact 中的服务器引导 ZIP 到全新目录。
+2. 按 `server/alpha/README.md` 选择 Windows 或 Linux 安装脚本。
+3. 首次手动启动一次 NeoForge 生成 `eula.txt`；阅读 Minecraft EULA，只有同意后才手动设置 `eula=true`。
+4. 复制 `server.properties.example` 为 `server.properties`，初始模板使用较低视距并启用白名单。
+5. 先用 1–2 名测试玩家验证登录、区块生成、Create 和 Aeronautics 存档，再扩展测试规模。
+6. 开始前备份，结束后保留日志和崩溃报告。
 
 ## 运维要求
 
