@@ -5,7 +5,7 @@
 > 目标游戏：Minecraft Java Edition 1.21.1  
 > 目标加载器：NeoForge  
 > Java：21（64 位）  
-> 状态：构建实施方案，尚未执行完整打包
+> 状态：Alpha 0.1.0-alpha.1 已由 GitHub Actions 成功构建；实际 Minecraft 客户端/专用服务器运行测试待完成
 
 ## 1. 构建目标与交付物
 
@@ -28,7 +28,7 @@ GitHub 仓库保存清单、配置、脚本、文档和必要的原创资源，�
 ### 2.1 游戏和运行环境
 
 - Minecraft Java Edition：1.21.1。
-- NeoForge：21.1.x；具体构建号尚未锁定，必须根据核心模组的最低要求和测试结果选择。
+- NeoForge：21.1.247，当前固定为 Alpha 测试构建。该构建号已写入 Packwiz pack.toml，但尚未通过本项目真实客户端和服务器启动测试。
 - Java：64 位 Java 21。NeoForged 的 1.21.1 开发文档要求 Java 21 JDK/64 位 JVM。
 - 客户端和服务端必须使用兼容的 Minecraft、NeoForge 和模组版本。
 - 每次正式构建记录 NeoForge 精确构建号，不使用“最新版”这种不可复现的描述。
@@ -163,6 +163,8 @@ Packwiz 采用 Git 友好的 TOML 元数据管理整合包，并支持导出 Mod
 
 ### 6.1 初始化
 
+Alpha 工作区已经初始化并提交 pack.toml / index.toml。**日常构建不要重复执行 packwiz init**。仅在创建全新 Packwiz 项目时，才参考以下初始化步骤。
+
 在本地克隆仓库后，进入 pack 目录：
 
 ~~~bash
@@ -253,6 +255,8 @@ GitHub 的 MIT License 只适用于本仓库中确实由项目作者创作并采
 
 ## 8. 客户端构建流程
 
+Alpha 0.1.0-alpha.1 已通过 GitHub Actions 成功导出 Modrinth .mrpack，并与 SHA-256 文件一起上传到 Actions Artifact。干净启动器导入和 Minecraft 实际启动仍待用户机器验证。
+
 1. 选择一个已通过回归的 Git commit/tag。
 2. 检查 pack.toml 中的 Minecraft 和 NeoForge 版本。
 3. 执行 packwiz refresh。
@@ -269,6 +273,8 @@ Modrinth .mrpack 是 ZIP 容器，根目录包含 modrinth.index.json，其中�
 参考：[Modrinth Modpack Format](https://support.modrinth.com/en/articles/8802351-modrinth-modpack-format-mrpack)。
 
 ## 9. 服务端构建流程
+
+Alpha 已提供 Windows/Linux 的服务端安装引导脚本和配置模板，并由 CI 打包为 server-bootstrap ZIP。该包不包含第三方 JAR；安装脚本会在服务器机器上下载官方 NeoForge 安装器及 Packwiz 模组。真实服务器安装和联机测试仍待完成。
 
 ### 9.1 构建原则
 
