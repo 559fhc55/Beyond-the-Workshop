@@ -80,3 +80,17 @@ jobs:
             dist/*server-bootstrap*.zip
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish GitHub Alpha pre-release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.0-alpha.1
+          name: Beyond the Workshop 0.1.0-alpha.1
+          body_path: docs/alpha-test-plan.md
+          prerelease: true
+          make_latest: false
+          fail_on_unmatched_files: true
+          files: |
+            dist/*.mrpack
+            dist/*.sha256
+            dist/*server-bootstrap*.zip
