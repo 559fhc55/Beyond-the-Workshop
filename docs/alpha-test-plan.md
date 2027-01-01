@@ -2,7 +2,7 @@
 
 > 目标：验证核心模组能否在 Minecraft 1.21.1 / NeoForge 21.1.247 / Java 21 下组成一个可启动的测试原型。
 >
-> 当前测试包包含 8 个模组，不是完整整合包。构建文件生成不代表游戏运行已通过。
+> 当前测试包由 8 个显式固定版本的模组项目构成，Packwiz 另自动解析出 Lithostitched，锁定索引共 9 个模组元数据文件。它仍是核心切片，不是完整整合包。构建文件生成不代表游戏运行已通过。
 
 ## 1. 测试包内容
 
@@ -15,14 +15,17 @@
 - Farmer's Delight 1.3.5
 - Tectonic 3.0.28（第一轮地形基线）
 - ModernFix、FerriteCore、Embeddium（第一轮性能基线）
+- Lithostitched 1.8.1（Packwiz 依赖解析加入的世界生成库）
 
 ## 2. 客户端准备
 
 1. 安装 64 位 Java 21。
-2. 从 GitHub Actions 的 **Build Alpha test package** 工作流下载 `.mrpack` 构建产物。
-3. 使用支持 Modrinth 整合包导入的启动器创建全新实例。
-4. 首次测试不要复用旧整合包的 `mods`、`config` 或世界存档。
-5. 先保持默认配置，不安装光影、额外材质包、C2ME 或 Voxy。
+2. 打开 [Build Alpha test package](https://github.com/559fhc55/Beyond-the-Workshop/actions/workflows/build-alpha.yml)，进入最近一次成功运行。
+3. 在 Artifacts 区域下载 `Beyond-the-Workshop-0.1.0-alpha.1`。
+4. 解压 Artifact 外层 ZIP，找到 `.mrpack` 文件。
+5. 使用支持 Modrinth `.mrpack` 导入的启动器创建全新实例。
+6. 首次测试不要复用旧整合包的 `mods`、`config` 或世界存档。
+7. 先保持默认配置，不安装光影、额外材质包、C2ME 或 Voxy。
 
 ## 3. 首次启动与世界生成
 
@@ -41,6 +44,8 @@
 - [ ] Create：退出并重新进入后，机械结构状态正常。
 - [ ] Aeronautics：对应零件可合成、放置和使用；测试移动结构的装配、保存、卸载和重载。
 - [ ] Sable：检查移动子层结构在世界重载后是否保持。
+
+**Sable 风险提醒：** 作者说明该库使用大量 Mixin、侵入性较强，兼容性风险高。此 Alpha 只用少量核心模组做垂直切片，若出现 Mixin 冲突，应优先保留最小复现日志，不要继续盲目添加更多 Mixin/渲染类模组。
 - [ ] Farmer's Delight：农作物、烹饪锅和基础食物配方可正常使用。
 - [ ] JEI/EMI 暂未加入；如配方查询影响测试效率，下一轮再选择并锁定一个配方查看器。
 
@@ -62,11 +67,13 @@
 
 ## 6. 服务端测试边界
 
-本次自动构建首先交付客户端 `.mrpack`。原生 NeoForge 专用服务器的打包与安装流程尚未在此工作流中自动化，因此在此之前：
+本次自动构建已交付客户端 `.mrpack`，并把 `server/alpha/` 的 Windows/Linux 安装引导脚本打包为服务器引导 ZIP。该 ZIP 不含第三方模组 JAR；安装脚本会在运行机器上从官方 NeoForge Maven 与 Packwiz/Modrinth 来源获取文件。服务器安装流程还没有在真实服务器上运行验证。
 
-- 不将本 Alpha 宣称为社区服务器发布包。
+- 不将本 Alpha 宣称为社区服务器发布包或已验证可联机版本。
 - 不使用 Arclight 作为首次兼容性测试基线。
 - 服务器测试必须使用相同的游戏、NeoForge 和 common/server 模组版本。
+- Windows 见 [server/alpha 安装说明](../server/alpha/README.md)，Linux 也有对应脚本。
+- 第一次启动服务端会生成 EULA 文件；请先阅读官方 EULA，只有同意后才手动设置 `eula=true`。引导脚本不会替用户接受 EULA。
 - 在进行多人测试前，先备份测试存档；确认 Create/Aeronautics 移动结构保存、玩家重连和新区块加载正常。
 
 ## 7. 反馈材料
