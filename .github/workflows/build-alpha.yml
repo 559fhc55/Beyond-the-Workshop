@@ -47,6 +47,26 @@ jobs:
             bash -n "$script"
           done
 
+      - name: Smoke-test native NeoForge server installation (do not start server)
+        run: |
+          set -euo pipefail
+          test_dir="$(mktemp -d)"
+          cp server/alpha/install-linux.sh "$test_dir/install-linux.sh"
+          chmod +x "$test_dir/install-linux.sh"
+          (
+            cd "$test_dir"
+            ./install-linux.sh
+            test -f run.sh
+            test -f user_jvm_args.txt
+            test -d mods
+            mod_count="$(find mods -maxdepth 1 -type f -name '*.jar' | wc -l)"
+            echo "Downloaded server/common mod JARs: $mod_count"
+            test "$mod_count" -ge 8
+            if find mods -maxdepth 1 -type f -iname '*embeddium*.jar' | grep -q .; then
+              echo "ERROR: client-only Embeddium was incorrectly installed on the dedicated server."
+              exit 1
+            fi
+          )
       - name: Build pinned Alpha modpack
         run: bash scripts/build-alpha.sh
 
