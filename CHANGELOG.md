@@ -16,7 +16,8 @@
 - 增加 Windows/Linux 原生 NeoForge 专用服务器安装引导脚本与服务器配置模板。
 - 增加 Alpha 测试计划和测试结果记录模板。
 - 发布 GitHub Pre-release `v0.1.0-alpha.1`，包含客户端 `.mrpack`、SHA-256 校验文件和服务端引导 ZIP。
-- 增加 CI 服务端安装冒烟测试：实际安装 NeoForge 和服务器侧模组，但不启动服务器或自动接受 EULA。
+- 增加 CI 服务端安装冒烟测试：实际安装 NeoForge 21.1.247 和服务器/通用模组，验证客户端专用模组被排除；不启动服务器或自动接受 EULA。
+- 最新 Alpha 构建与 Pre-release 发布、服务器安装冒烟测试均通过。
 - 锁定 NeoForge 21.1.247 作为 Alpha 测试构建，Packwiz CLI 固定到明确源码提交。
 
 ### Changed
