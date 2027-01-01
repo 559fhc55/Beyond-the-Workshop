@@ -1,0 +1,42 @@
+# Build outputs
+/dist/
+/build/
+/out/
+/target/
+
+# Packwiz downloaded files and caches
+/.cache/
+/.cache/
+/pack/.cache/
+/pack/downloads/
+
+# Minecraft runtime data
+/crash-reports/
+/logs/
+/screenshots/
+/saves/
+/server/world/
+/server/world_*/
+server.properties
+eula.txt
+
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+# Local IDE and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+*.log
