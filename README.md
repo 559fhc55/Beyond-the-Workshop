@@ -42,7 +42,7 @@
 ~~~text
 Beyond-the-Workshop/
 ├── pack/
-│   ├── pack.toml             # 核心版本确认后由 Packwiz 初始化
+│   ├── pack.toml             # Packwiz 已生成并锁定的 Alpha 元数据
 │   ├── index.toml            # 由 Packwiz 生成和维护
 │   ├── mod-catalog.csv       # 模组审核台账
 │   └── mods/                 # *.pw.toml 元数据
@@ -65,8 +65,6 @@ Beyond-the-Workshop/
 **获取 Alpha 测试包：** [下载 GitHub Alpha Pre-release 0.1.0-alpha.1](https://github.com/559fhc55/Beyond-the-Workshop/releases/tag/v0.1.0-alpha.1)。附件包含客户端 `.mrpack`、SHA-256 校验文件和 Windows/Linux 服务端引导 ZIP。也可查看[对应构建记录](https://github.com/559fhc55/Beyond-the-Workshop/actions/runs/53095503324)。
 
 注意：CI 构建通过不代表 Minecraft 已在真实电脑上启动成功。Alpha 尚未完成单人世界、专用服务器或性能实测；详见 [Alpha 测试计划](docs/alpha-test-plan.md)。第三方 JAR 不会在未经许可的情况下重新上传到本仓库。
-
-第三方 JAR 不会在未确认分发许可的情况下直接上传到公开仓库。
 
 ## 许可
 
