@@ -12,15 +12,19 @@
 - 建立 Packwiz 工作区说明、模组审核 CSV、技术版本矩阵和清单元数据校验脚本。
 - 增加 GitHub Actions 工作流，在模组清单或校验脚本变化时执行自动检查；修正 URL 校验规则后，最新一次工作流运行通过。
 - 增加首批核心模组候选文件记录：Create 6.0.10、Create Aeronautics 1.3.3、Farmer's Delight 1.3.5、Realistic Tectonics 0.1.8。
+- 完成 Alpha 0.1.0-alpha.1 的 Packwiz 锁定清单和 Modrinth `.mrpack` 自动构建。
+- 增加 Windows/Linux 原生 NeoForge 专用服务器安装引导脚本与服务器配置模板。
+- 增加 Alpha 测试计划和测试结果记录模板。
+- 锁定 NeoForge 21.1.247 作为 Alpha 测试构建，Packwiz CLI 固定到明确源码提交。
 
 ### Changed
 - 将约 600 个客户端模组 JAR 明确为规划目标上限，不作为必须凑齐的数量。
 - 明确 NeoForge 原生服务端为兼容基线，Arclight 仅在专项测试通过后采用。
-- 将项目阶段从纯方案规划推进到 P0 构建基础准备；尚未进入可玩版本交付。
+- 将项目阶段推进至 P1：Alpha 客户端包和服务器安装引导包已构建；Minecraft 实际运行测试尚未完成。
 - 将 Realistic Tectonics 候选更新至 0.1.8，并将尚未确认的运行侧保留为 unknown。
 
 ### Notes
-- Packwiz 的 pack.toml / index.toml 尚未初始化，等待核心模组兼容矩阵确定后生成真实索引哈希。
-- NeoForge 21.1.x 精确构建号尚未锁定。
+- Packwiz 的 `pack.toml` / `index.toml` 已由 CI 生成并提交，索引哈希由 Packwiz 真实计算。
+- NeoForge 21.1.247 已锁定为 Alpha 测试目标，不代表已实测兼容。
 - 首批模组均为 candidate，未标记为 accepted；尚未完成同一实例的兼容性测试。
-- 当前没有正式客户端 .mrpack 或服务端包。
+- 当前有 Alpha `.mrpack` 和服务器安装引导 ZIP；尚无完整模组 JAR 集合、正式服务端发行包或稳定版。
