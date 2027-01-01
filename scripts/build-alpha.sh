@@ -31,6 +31,10 @@ fi
 add_modrinth() {
   local project_id="$1"
   local version_id="$2"
+  if grep -R -q --include='*.pw.toml' "version = \"$version_id\"" "$PACK_DIR/mods"; then
+    echo "Already locked: $project_id @ $version_id"
+    return
+  fi
   packwiz modrinth add --project-id "$project_id" --version-id "$version_id" --yes
 }
 
