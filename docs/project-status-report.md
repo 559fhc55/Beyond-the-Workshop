@@ -29,18 +29,19 @@
 - 建立公开仓库和项目文档骨架，保留现有 MIT License。
 - 建立玩法、地形、性能、服务器和兼容性规划。
 - 建立 Packwiz 工作区说明和模组元数据管理规则。
-- 建立 pack/mod-catalog.csv 模组审核台账，并录入首批 4 个核心候选：Create 6.0.10、Create Aeronautics 1.3.3、Farmer's Delight 1.3.5、Realistic Tectonics 0.1.1。
+- 建立 pack/mod-catalog.csv 模组审核台账，并录入首批 4 个核心候选：Create 6.0.10、Create Aeronautics 1.3.3、Farmer's Delight 1.3.5、Realistic Tectonics 0.1.8。
 - 建立 docs/version-matrix.md，记录核心候选文件和 NeoForge 锁版本规则。
 - 建立 scripts/validate-mod-list.py，用于检查审核台账字段、状态、运行侧、版本、许可分发标记和 SHA-256 字段格式。
 - 建立 .github/workflows/validate.yml，在相关文件变更时运行清单校验。
 - 建立 .gitignore，排除构建产物、缓存、日志、世界存档和本地密钥。
+- 建立 GitHub Actions 清单校验工作流；工作流已提交，首次云端运行结果仍待确认。
 - 使用本地 Python 对校验脚本语法和当前 CSV 数据结构进行检查，结果通过。
 
 首批候选文件初筛：
 - Create 6.0.10：已找到 1.21.1 NeoForge 正式文件。
 - Create Aeronautics 1.3.3：已找到 1.21.1 NeoForge 正式文件。
 - Farmer's Delight 1.3.5：已找到 1.21.1 NeoForge 正式文件；项目关系页显示没有必需依赖。
-- Realistic Tectonics 0.1.1：已找到 1.21.1 NeoForge 正式文件，但仍属于实验候选；许可、依赖和运行侧待核验。
+- Realistic Tectonics 0.1.8：已找到 1.21.1 NeoForge 正式文件；项目页列出 Apache-2.0、客户端与服务端支持，并介绍大陆内部山脉、峡谷、自然雨影等地貌改进。该版本非常新，仍需性能与世界生成实测。
 
 ## 3. 尚未完成事项（重要）
 
@@ -49,7 +50,7 @@
 - 尚未锁定最终 NeoForge 21.1.x 构建号；不能只根据“最新版本”或其他整合包的版本号决定。
 - 尚未运行 Packwiz CLI 初始化正式 pack.toml / index.toml。
 - 尚未核验 Create Aeronautics 与 Create 的精确版本约束和所有传递依赖。
-- 尚未核验首选地形生成器的许可、完整依赖、运行侧及性能。
+- Realistic Tectonics 已查到 0.1.8 文件页和 Apache-2.0 许可，但尚未验证其与其他群系/结构模组的实际兼容性和性能。
 - 尚未为首批候选填入实际文件 SHA-256；它们目前仍为 candidate，未标记为 accepted。
 - 尚未下载/组装正式客户端模组集合，也没有可用 .mrpack。
 - 尚未生成正式服务端包、启动脚本或服务器配置。
