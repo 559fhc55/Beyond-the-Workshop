@@ -8,6 +8,8 @@
 - 脚本从 NeoForged Maven 下载服务器安装器，从官方 Packwiz Installer Bootstrap 和项目固定提交读取服务器/通用模组清单。
 - 仅下载 `both` / `server` 运行侧；Embeddium 等客户端专用项不会安装进专用服务器。
 - 引导 ZIP 不包含第三方模组 JAR，避免未经授权重新分发。
+- CI 已在临时 Linux 环境成功执行安装引导并验证 NeoForge 文件、Packwiz 服务端模组下载和 client-only 排除规则。
+- 该测试没有启动实际服务器，也没有验证世界创建或玩家登录；真实 Windows 环境也尚未测试。
 - 详细步骤见 [Alpha 专用服务器安装说明](../server/alpha/README.md)。
 
 ## 目标
