@@ -20,12 +20,11 @@
 ## 2. 客户端准备
 
 1. 安装 64 位 Java 21。
-2. 打开 [Build Alpha test package](https://github.com/559fhc55/Beyond-the-Workshop/actions/workflows/build-alpha.yml)，进入最近一次成功运行。
-3. 在 Artifacts 区域下载 `Beyond-the-Workshop-0.1.0-alpha.1`。
-4. 解压 Artifact 外层 ZIP，找到 `.mrpack` 文件。
-5. 使用支持 Modrinth `.mrpack` 导入的启动器创建全新实例。
-6. 首次测试不要复用旧整合包的 `mods`、`config` 或世界存档。
-7. 先保持默认配置，不安装光影、额外材质包、C2ME 或 Voxy。
+2. 打开 [GitHub Alpha Pre-release 0.1.0-alpha.1](https://github.com/559fhc55/Beyond-the-Workshop/releases/tag/v0.1.0-alpha.1)。
+3. 下载 `.mrpack` 文件；服务器测试者另下载 server-bootstrap ZIP。
+4. 使用支持 Modrinth `.mrpack` 导入的启动器创建全新实例。
+5. 首次测试不要复用旧整合包的 `mods`、`config` 或世界存档。
+6. 先保持默认配置，不安装光影、额外材质包、C2ME 或 Voxy。
 
 ## 3. 首次启动与世界生成
 
