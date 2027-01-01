@@ -28,17 +28,17 @@ fi
 
 # Do not float versions. Every entry is pinned to a reviewed Modrinth version ID.
 # Aeronautics requires both Create and Sable; they are installed explicitly.
-packwiz modrinth add create --version-id "UjX6dr61" --yes
-packwiz modrinth add create-aeronautics --version-id "demX2roU" --yes
-packwiz modrinth add sable --version-id "vmXpTRHT" --yes
-packwiz modrinth add farmers-delight --version-id "xd71usVs" --yes
-packwiz modrinth add tectonic --version-id "n4iyW7aB" --yes
+packwiz modrinth add --version-id "UjX6dr61" --yes
+packwiz modrinth add --version-id "demX2roU" --yes
+packwiz modrinth add --version-id "vmXpTRHT" --yes
+packwiz modrinth add --version-id "xd71usVs" --yes
+packwiz modrinth add --version-id "n4iyW7aB" --yes
 
 # Conservative optimization baseline. Embeddium is client-side; the other
 # two are common performance/memory candidates. No overlapping renderer stack.
-packwiz modrinth add modernfix --version-id "sKWZJdbL" --yes
-packwiz modrinth add ferrite-core --version-id "x7kQWVju" --yes
-packwiz modrinth add embeddium --version-id "J7b96IEd" --yes
+packwiz modrinth add --version-id "sKWZJdbL" --yes
+packwiz modrinth add --version-id "x7kQWVju" --yes
+packwiz modrinth add --version-id "J7b96IEd" --yes
 
 packwiz refresh
 
