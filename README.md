@@ -2,7 +2,7 @@
 
 一个面向 Minecraft Java Edition 的大型 NeoForge 整合包项目，围绕**探险、生存、建筑、农业、机械自动化与多人社区**展开。
 
-> 当前阶段：方案规划与技术选型。尚未发布可游玩的完整整合包。
+> 当前阶段：P0 构建基础准备。尚未发布可游玩的完整整合包。
 
 ## 项目目标
 
@@ -27,6 +27,7 @@
 
 - [阶段性项目报告](docs/project-status-report.md)
 - [整合包详细构建方案](docs/build-plan.md)
+- [技术版本锁定矩阵](docs/version-matrix.md)
 - [模组清单与收录规则](docs/mod-list.md)
 - [性能优化与低配兼容指南](docs/performance-guide.md)
 - [兼容性与测试记录](docs/compatibility.md)
@@ -37,12 +38,16 @@
 
 ~~~text
 Beyond-the-Workshop/
-├── pack/                   # Packwiz 元数据和整合包配置（待建立）
-├── client/                 # 客户端预设
-├── server/                 # 服务端覆盖配置与脚本
-├── scripts/                # 校验和构建脚本
-├── docs/                   # 项目文档
-├── .github/workflows/      # 自动验证和发布（后续阶段）
+├── pack/
+│   ├── pack.toml             # 核心版本确认后由 Packwiz 初始化
+│   ├── index.toml            # 由 Packwiz 生成和维护
+│   ├── mod-catalog.csv       # 模组审核台账
+│   └── mods/                 # *.pw.toml 元数据
+├── client/                   # 客户端预设
+├── server/                   # 服务端覆盖配置与脚本
+├── scripts/                  # 校验和构建脚本
+├── docs/                     # 项目文档
+├── .github/workflows/        # 自动验证和发布（后续阶段）
 ├── README.md
 ├── LICENSE
 └── CHANGELOG.md
@@ -52,7 +57,9 @@ Beyond-the-Workshop/
 
 ## 构建和发布
 
-计划采用 Packwiz 管理模组版本与侧别元数据，主要客户端格式为 Modrinth .mrpack，服务端提供独立部署包。当前尚未生成可安装客户端包或服务端包。第三方 JAR 不会在未确认分发许可的情况下直接上传到公开仓库。
+采用 Packwiz 管理模组版本与运行侧元数据，主要客户端格式为 Modrinth .mrpack，服务端提供独立部署包。当前已建立 Packwiz 工作区说明、模组审核 CSV 模板、版本矩阵和清单校验脚本；**Packwiz 主索引尚未初始化，NeoForge 精确构建号尚未锁定**。
+
+第三方 JAR 不会在未确认分发许可的情况下直接上传到公开仓库。
 
 ## 许可
 
