@@ -66,21 +66,23 @@ GitHub Actions 已成功完成 Alpha 0.1.0-alpha.1 客户端 .mrpack 导出，�
 
 | 工作流 | 结果 | 说明 |
 |---|---|---|
-| [Alpha 构建 run 53095503324](https://github.com/559fhc55/Beyond-the-Workshop/actions/runs/53095503324) | Success | 固定 Packwiz 版本、导出客户端包、打包服务器引导文件并发布 Pre-release |
+| [Alpha 构建 run 53095746758](https://github.com/559fhc55/Beyond-the-Workshop/actions/runs/53095746758) | Success | 固定 Packwiz 版本、导出客户端包、安装冒烟测试、打包服务端引导文件并发布 Pre-release |
 | [模组清单校验 run 53095181512](https://github.com/559fhc55/Beyond-the-Workshop/actions/runs/53095181512) | Success | CSV 元数据校验 |
 | GitHub Pre-release | 已发布 | [v0.1.0-alpha.1](https://github.com/559fhc55/Beyond-the-Workshop/releases/tag/v0.1.0-alpha.1)，附件含客户端包、SHA-256 和服务器引导 ZIP |
 
 GitHub Pre-release 已作为长期下载入口发布；对应 Actions Artifact 另提供 30 天下载备份。
 
+最新构建还通过了 Linux 服务端安装冒烟测试：CI 在临时目录成功安装 NeoForge 21.1.247、成功执行 Packwiz `-s server` 下载服务端/通用模组，并检查服务器目录生成和模组数量；同时确认客户端专用 Embeddium 未被装入服务端。测试没有启动 run.sh、没有接受 EULA，也没有验证实际登录与联机。
+
 后续 CI 增加了 Linux 服务端安装冒烟测试：在临时目录实际运行 NeoForge 安装器和 Packwiz 服务端模组下载，并检查不会把 Embeddium 等客户端模组装入专用服务端。该冒烟测试尚在首次执行中；通过后也只表示安装文件流程成功，不表示服务器已启动或可以联机。
 
 ## 3. 尚未完成事项（重要）
 
-本阶段完成的是**可下载构建产物和安装脚本**，不是“已经实际启动并验证可玩”。以下事项还没有完成：
+本阶段完成的是**可下载构建产物、安装脚本和服务器安装文件冒烟测试**，不是“已经实际启动并验证可玩”。以下事项还没有完成：
 
 - 尚未在真实 Windows/Linux 客户端启动 Alpha，也尚未创建并重载测试世界。
 - 尚未验证 Aeronautics 移动结构在退出、重启和存档加载后的行为。
-- 尚未在真实专用 NeoForge 服务器完成首次启动、玩家登录、断线重连和多人同步。
+- 尚未在真实专用 NeoForge 服务器执行首次世界启动、玩家登录、断线重连和多人同步；CI 只完成安装文件冒烟测试。
 - 尚未获得客户端 FPS、1% low、内存峰值、启动时间或服务器 TPS/MSPT 实测数据。
 - 尚未验证 Arclight 和任何 Bukkit/Paper 插件组合。
 - 尚未完成森罗物语拆分子模组的逐项版本、依赖和许可核验。
