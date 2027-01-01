@@ -9,10 +9,16 @@
 | Minecraft Java | 1.21.1 | 已确定 | 不在本轮开发中途升级游戏大版本 |
 | Java Runtime | 21，64 位 | 已确定 | 客户端与服务端统一使用 Java 21 |
 | Mod Loader | NeoForge | 已确定 | 不混用 Fabric、Quilt 或 Forge 文件 |
-| NeoForge | 21.1.x | **未锁定** | 必须由核心模组的真实发布文件交集决定 |
-| Packwiz | 官方 CLI | 待本地初始化 | 生成 pack.toml / index.toml 后纳入版本控制 |
+| NeoForge | 21.1.247 | **Alpha 已锁定，待运行时验证** | 由 Alpha 的 `pack.toml` 和 CI 构建脚本固定；不是“所有候选模组均实测兼容”的结论 |
+| Packwiz | 固定源码提交 `170b22d...` | **CI 已固定** | Go install 指向不可变 Git commit；Packwiz 文件元数据和索引哈希已生成 |
 | 客户端格式 | Modrinth .mrpack | 目标格式 | 导出后在干净实例导入测试 |
 | 服务端基线 | NeoForge 原生服务端 | 已确定 | Arclight 只作为后续实验分支 |
+
+## Alpha 已生成的锁定清单
+
+Alpha 0.1.0-alpha.1 的 `pack.toml` 固定 Minecraft 1.21.1 / NeoForge 21.1.247。Packwiz 索引内目前有 9 个文件元数据：Create、Create Aeronautics、Sable、Farmer's Delight、Tectonic、Lithostitched、ModernFix、FerriteCore、Embeddium。8 个项目由构建脚本显式固定版本，Lithostitched 由 Packwiz 的依赖解析加入。
+
+这表示**文件和哈希锁定完成**，不表示已在 Minecraft 中实际启动、创建世界或联机成功。所有条目在审核台账中仍为 candidate，直到实际回归测试后再升级状态。
 
 ## 已找到的核心候选文件
 
@@ -22,8 +28,10 @@
 |---|---|---|---|---|
 | Create | 6.0.10 | 1.21.1 / NeoForge | [CurseForge 文件](https://www.curseforge.com/minecraft/mc-mods/create/files/7963363) | 核心候选；依赖和 NeoForge 最低构建待核验 |
 | Create Aeronautics | 1.3.3 | 1.21.1 / NeoForge | [Modrinth 文件](https://modrinth.com/mod/create-aeronautics/version/demX2roU) | 核心候选；Create 精确兼容范围待核验 |
-| Farmer's Delight | 1.3.5 | 1.21.1 / NeoForge | [CurseForge 文件](https://www.curseforge.com/minecraft/mc-mods/farmers-delight/files/10755008) | 核心候选；项目关系页当前显示无必需依赖 |
-| Realistic Tectonics | 0.1.8 | 1.21.1 / NeoForge | [CurseForge 文件](https://www.curseforge.com/minecraft/mc-mods/realistic-tectonics/files/10766733) | Apache-2.0；客户端与服务端；新近发布，尚未实测 |
+| Farmer's Delight | 1.3.5 | 1.21.1 / NeoForge | [Modrinth 文件](https://modrinth.com/mod/farmers-delight/version/xd71usVs) | Alpha 已固定；仍待运行测试 |
+| Tectonic | 3.0.28 | 1.21.1 / NeoForge | [Modrinth 文件](https://modrinth.com/mod/tectonic/version/n4iyW7aB) | Alpha 地形基线；待生成世界测试 |
+| Lithostitched | 1.8.1 | 1.21.1 / NeoForge | [Modrinth 文件](https://modrinth.com/mod/lithostitched/version/cZu4cHY3) | MIT；Packwiz 自动解析依赖；待运行测试 |
+| Realistic Tectonics | 0.1.8 | 1.21.1 / NeoForge | [CurseForge 文件](https://www.curseforge.com/minecraft/mc-mods/realistic-tectonics/files/10766733) | 独立替换候选，不与 Tectonic 同装；新近发布，尚未实测 |
 
 ### 版本与许可注意事项
 
