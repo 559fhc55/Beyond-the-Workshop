@@ -72,9 +72,8 @@ GitHub Actions 已成功完成 Alpha 0.1.0-alpha.1 客户端 .mrpack 导出，�
 
 GitHub Pre-release 已作为长期下载入口发布；对应 Actions Artifact 另提供 30 天下载备份。
 
-最新构建还通过了 Linux 服务端安装冒烟测试：CI 在临时目录成功安装 NeoForge 21.1.247、成功执行 Packwiz `-s server` 下载服务端/通用模组，并检查服务器目录生成和模组数量；同时确认客户端专用 Embeddium 未被装入服务端。测试没有启动 run.sh、没有接受 EULA，也没有验证实际登录与联机。
+最新构建还通过了 Linux 服务端安装冒烟测试：CI 在临时目录成功安装 NeoForge 21.1.247、成功执行 Packwiz `-s server` 下载 **8 个服务端/通用模组 JAR**，并检查服务端目录生成；同时确认客户端专用 Embeddium 未被装入服务端。测试没有启动 `run.sh`、没有接受 EULA，也没有验证实际登录与联机。
 
-后续 CI 增加了 Linux 服务端安装冒烟测试：在临时目录实际运行 NeoForge 安装器和 Packwiz 服务端模组下载，并检查不会把 Embeddium 等客户端模组装入专用服务端。该冒烟测试尚在首次执行中；通过后也只表示安装文件流程成功，不表示服务器已启动或可以联机。
 
 ## 3. 尚未完成事项（重要）
 
