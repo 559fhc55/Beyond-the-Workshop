@@ -21,7 +21,7 @@ REQUIRED = {
 STATUSES = {"candidate", "reviewed", "tested", "accepted", "blocked"}
 SIDES = {"client", "server", "both", "unknown"}
 HEX64 = re.compile(r"^[0-9a-fA-F]{64}$")
-URL = re.compile(r"^https://\\S+$")
+URL_PREFIX = "https://"
 
 
 def main() -> int:
@@ -58,7 +58,7 @@ def main() -> int:
 
         for field in ("project_url", "file_url"):
             value = (row.get(field) or "").strip()
-            if value and not URL.match(value):
+            if value and (not value.startswith(URL_PREFIX) or any(ch.isspace() for ch in value)):
                 errors.append(f"{prefix} ({item}): {field} must be an https URL")
 
         side = (row.get("side") or "").strip().lower()
