@@ -62,9 +62,9 @@ Beyond-the-Workshop/
 
 采用 Packwiz 管理模组版本与运行侧元数据，主要客户端格式为 Modrinth `.mrpack`，服务端提供独立安装引导包。Alpha 0.1.0-alpha.1 已成功导出客户端包，并提供 Windows/Linux 原生 NeoForge 服务端安装脚本。
 
-**获取 Alpha 测试包：** [下载 GitHub Alpha Pre-release 0.1.0-alpha.1](https://github.com/559fhc55/Beyond-the-Workshop/releases/tag/v0.1.0-alpha.1)。附件包含客户端 `.mrpack`、SHA-256 校验文件和 Windows/Linux 服务端引导 ZIP。也可查看[对应构建记录](https://github.com/559fhc55/Beyond-the-Workshop/actions/runs/53095503324)。
+**获取 Alpha 测试包：** [下载 GitHub Alpha Pre-release 0.1.0-alpha.1](https://github.com/559fhc55/Beyond-the-Workshop/releases/tag/v0.1.0-alpha.1)。附件包含客户端 `.mrpack`、SHA-256 校验文件和 Windows/Linux 服务端引导 ZIP。也可查看[对应构建记录](https://github.com/559fhc55/Beyond-the-Workshop/actions/runs/53095746758)。
 
-注意：CI 构建通过不代表 Minecraft 已在真实电脑上启动成功。Alpha 尚未完成单人世界、专用服务器或性能实测；详见 [Alpha 测试计划](docs/alpha-test-plan.md)。第三方 JAR 不会在未经许可的情况下重新上传到本仓库。
+注意：CI 构建和 Linux 服务端安装冒烟测试通过，不代表 Minecraft 已在真实电脑上启动成功。Alpha 尚未完成单人世界、实际服务器启动、多人联机或性能实测；详见 [Alpha 测试计划](docs/alpha-test-plan.md)。第三方 JAR 不会在未经许可的情况下重新上传到本仓库。
 
 ## 许可
 
