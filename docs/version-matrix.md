@@ -23,14 +23,14 @@
 | Create | 6.0.10 | 1.21.1 / NeoForge | [CurseForge 文件](https://www.curseforge.com/minecraft/mc-mods/create/files/7963363) | 核心候选；依赖和 NeoForge 最低构建待核验 |
 | Create Aeronautics | 1.3.3 | 1.21.1 / NeoForge | [Modrinth 文件](https://modrinth.com/mod/create-aeronautics/version/demX2roU) | 核心候选；Create 精确兼容范围待核验 |
 | Farmer's Delight | 1.3.5 | 1.21.1 / NeoForge | [CurseForge 文件](https://www.curseforge.com/minecraft/mc-mods/farmers-delight/files/10755008) | 核心候选；项目关系页当前显示无必需依赖 |
-| Realistic Tectonics | 0.1.1 | 1.21.1 / NeoForge | [CurseForge 文件](https://www.curseforge.com/minecraft/mc-mods/realistic-tectonics/files/9385643) | 实验性地形候选；许可、依赖、性能和运行侧仍待核验 |
+| Realistic Tectonics | 0.1.8 | 1.21.1 / NeoForge | [CurseForge 文件](https://www.curseforge.com/minecraft/mc-mods/realistic-tectonics/files/10766733) | Apache-2.0；客户端与服务端；新近发布，尚未实测 |
 
 ### 版本与许可注意事项
 
 - Create 6.0.10 的 1.21.1 NeoForge 文件名为 create-1.21.1-6.0.10.jar，项目采用 Create Mod License；重新分发前必须遵守该许可。
 - Create Aeronautics 1.3.3 采用 Simulated Project License。必须检查许可原文和整合包分发条款；本项目暂时只记录官方平台下载来源。
 - Farmer's Delight 1.3.5 采用 MIT License，项目关系页显示没有必需依赖。
-- Realistic Tectonics 0.1.1 是较新的 1.21.1 NeoForge 发布。由于尚未核实其许可与完整依赖信息，当前不得将其标记为可重新分发或稳定收录。
+- Realistic Tectonics 0.1.8（2026-12-31）是当前找到的 1.21.1 NeoForge 文件，项目页列出 Apache-2.0 和 Client & Server。该版本增加大陆内部山脉、自然雨影、峡谷和海岸细节等地貌改进，方向非常贴合本项目；但发布很新、文件下载量仍低，必须做单独新世界测试和多人服务端测试后才能决定是否收录。
 - 模组文件本身没有在当前资料中给出足以锁定全局 NeoForge build 的统一要求；不得从某个模组版本号推断最低 NeoForge build。
 
 ## NeoForge 构建号选择规则
