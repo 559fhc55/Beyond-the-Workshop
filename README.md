@@ -47,17 +47,17 @@ Beyond-the-Workshop/
 ├── server/                   # 服务端覆盖配置与脚本
 ├── scripts/                  # 校验和构建脚本
 ├── docs/                     # 项目文档
-├── .github/workflows/        # 自动验证和发布（后续阶段）
+├── .github/workflows/        # 清单验证 CI；发布自动化待后续阶段
 ├── README.md
 ├── LICENSE
 └── CHANGELOG.md
 ~~~
 
-客户端与服务端模组不会简单地整目录复制。每个条目必须标注 client-only、server-only 或 both，并记录精确版本、依赖、来源和许可。
+客户端与服务端模组不会简单地整目录复制。每个条目必须标注 client-only、server-only、both 或 unknown，并记录精确版本、依赖、来源和许可。
 
 ## 构建和发布
 
-采用 Packwiz 管理模组版本与运行侧元数据，主要客户端格式为 Modrinth .mrpack，服务端提供独立部署包。当前已建立 Packwiz 工作区说明、模组审核 CSV 模板、版本矩阵和清单校验脚本；**Packwiz 主索引尚未初始化，NeoForge 精确构建号尚未锁定**。
+采用 Packwiz 管理模组版本与运行侧元数据，主要客户端格式为 Modrinth .mrpack，服务端提供独立部署包。当前已建立 Packwiz 工作区说明、模组审核 CSV、版本矩阵、清单校验脚本和 GitHub Actions 校验工作流；**Packwiz 主索引尚未初始化，NeoForge 精确构建号尚未锁定**。
 
 第三方 JAR 不会在未确认分发许可的情况下直接上传到公开仓库。
 
