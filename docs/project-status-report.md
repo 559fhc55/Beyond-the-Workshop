@@ -68,9 +68,9 @@ GitHub Actions 已成功完成 Alpha 0.1.0-alpha.1 客户端 .mrpack 导出，�
 |---|---|---|
 | [Alpha 构建 run 53095150552](https://github.com/559fhc55/Beyond-the-Workshop/actions/runs/53095150552) | Success | 固定 Packwiz 版本、导出客户端包、打包服务器引导文件 |
 | [模组清单校验 run 53095181512](https://github.com/559fhc55/Beyond-the-Workshop/actions/runs/53095181512) | Success | CSV 元数据校验 |
-| Alpha Artifact | 已上传 | 名称 Beyond-the-Workshop-0.1.0-alpha.1；30 天保留期 |
+| GitHub Pre-release | 已发布 | [v0.1.0-alpha.1](https://github.com/559fhc55/Beyond-the-Workshop/releases/tag/v0.1.0-alpha.1)，附件含客户端包、SHA-256 和服务器引导 ZIP |
 
-Artifact 包含客户端 .mrpack、SHA-256 文件和服务器引导 ZIP。该构建的 Artifact 保留至 2027-01-31；请从对应 Actions 运行页面的 Artifacts 区域下载。
+GitHub Pre-release 已作为长期下载入口发布；对应 Actions Artifact 另提供 30 天下载备份。
 
 ## 3. 尚未完成事项（重要）
 
@@ -103,7 +103,7 @@ Artifact 包含客户端 .mrpack、SHA-256 文件和服务器引导 ZIP。该构
 
 按以下顺序执行：
 
-1. 从 [Alpha 构建记录](https://github.com/559fhc55/Beyond-the-Workshop/actions/runs/53095150552) 下载 Artifact，解压并将 .mrpack 导入全新启动器实例。
+1. 从 [GitHub Alpha Pre-release](https://github.com/559fhc55/Beyond-the-Workshop/releases/tag/v0.1.0-alpha.1) 下载 .mrpack 并导入全新启动器实例。
 2. 使用 Java 21 和 NeoForge 21.1.247，测试主菜单、新世界、Tectonic 地形及存档重载。
 3. 单独检查 Create、Aeronautics、Sable 和 Farmer's Delight 的基本功能。
 4. 使用服务器引导 ZIP 在全新目录安装原生 NeoForge 服务端；阅读 EULA 并自行决定是否接受。
