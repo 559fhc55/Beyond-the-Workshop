@@ -1,2 +1,56 @@
-# Beyond-the-Workshop
-A large Minecraft Java Edition NeoForge modpack focused on exploration, survival, building, farming, Create automation and multiplayer community gameplay.
+# Beyond the Workshop（远方与工坊）
+
+一个面向 Minecraft Java Edition 的大型 NeoForge 整合包项目，围绕**探险、生存、建筑、农业、机械自动化与多人社区**展开。
+
+> 当前阶段：项目骨架与规划阶段。模组清单、版本兼容性、客户端/服务端分离及性能表现均需逐项验证；本仓库目前不代表已有可直接游玩的完整整合包。
+
+## 项目目标
+
+- Minecraft Java Edition **1.21.1**
+- NeoForge，Java 21
+- 以 Create（机械动力）及其适配附属、农业烹饪、世界探索和建筑装饰为核心
+- 规划客户端约 600 个模组 JAR（包含必要前置库）；稳定性和兼容性优先，不为凑数量添加模组
+- 面向社区多人服务器设计任务、组队、领地保护、公共区域和备份机制
+- 优先使用模组实现玩法与管理功能；插件仅作为补充
+
+## 主要内容方向
+
+- **机械与工业：** Create、Create: Aeronautics 及经过版本核验的附属
+- **农业与烹饪：** Farmer's Delight、森罗物语拆分后的独立子模组（逐项核验）
+- **探险与世界：** 生物群系、地形、结构、遗迹、生物与旅行内容
+- **建筑与生活：** 家具、装饰、实用工具、背包、地图与载具
+- **多人协作：** 任务、组队、区块保护、聊天管理与服务器运维
+- **性能与视觉：** 按 NeoForge 1.21.1 实际兼容性选择优化模组、渲染组件与光影方案
+
+## 仓库结构
+
+```text
+Beyond-the-Workshop/
+├── client/                 # 客户端配置与清单
+├── server/                 # 服务端配置与清单
+├── docs/                   # 项目文档
+├── kubejs/                 # 配方与脚本（如采用）
+├── quests/                 # 任务设计（如采用）
+├── scripts/                # 构建、检查与维护脚本
+├── README.md
+├── LICENSE
+└── CHANGELOG.md
+```
+
+客户端与服务端模组不会简单地整目录复制。每个条目应标注 client-only、server-only 或 common，并记录依赖、版本和许可信息。
+
+## 获取与安装
+
+当前尚未发布可用的客户端整合包或服务端文件。正式发布后，将在 GitHub Releases 提供经过测试的版本，并在安装文档中列出所需 Java、加载器和安装步骤。
+
+## 服务器方案
+
+首选验证目标是 Arclight 混合服务端，但其与目标 NeoForge 构建及模组/插件组合的兼容性必须经过实测。若存在关键冲突，将以 NeoForge 原生服务端作为稳定备用方案。启动成功不等于全部模组和插件兼容。
+
+## 许可与第三方内容
+
+本仓库自编写的代码和文档采用 MIT License，除非对应文件另有说明。第三方模组、资源包、数据包、字体、音效和图片仍受各自许可约束；MIT 不会自动覆盖这些内容。未经许可不直接重新分发第三方 JAR 或素材。
+
+## 参与与问题反馈
+
+欢迎通过 GitHub Issues 提交错误报告、兼容性信息和建议。报告问题时请附上整合包版本、Minecraft/NeoForge 版本、Java 版本、复现步骤及相关日志片段，并注意删除个人信息和服务器密钥。
