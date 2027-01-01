@@ -12,7 +12,9 @@
 
 - GitHub Actions 已成功初始化 Packwiz、锁定文件版本并导出 Modrinth `.mrpack`。
 - Packwiz 索引包含 9 个模组元数据：8 个明确指定的项目版本，以及自动解析出的 Lithostitched 依赖。
-- 同一 CI 还对 Linux shell 脚本做了语法检查，并将 Windows/Linux 服务端安装引导脚本打包。
+- 同一 CI 对 Linux shell 脚本做了语法检查，并将 Windows/Linux 服务端安装引导脚本打包。
+- 最新 CI 已在临时目录真实运行 Linux 服务端安装引导：NeoForge 21.1.247 安装完成，Packwiz 成功下载 server/both 模组，并确认未安装客户端专用 Embeddium。
+- 该冒烟测试未启动服务器进程，未处理 EULA，也未执行玩家登录或联机测试。
 - 这些是**构建与文件层面的验证**，不是 Minecraft 客户端启动、存档创建或专用服务器运行测试。
 - Sable 的作者说明其大量使用 Mixin、侵入性较强且可能与其他模组冲突；Alpha 应先只测试当前小型组合，遇到 Mixin 冲突时先缩小复现范围。
 
