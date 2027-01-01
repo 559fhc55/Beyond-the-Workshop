@@ -1,0 +1,5 @@
+# Repository-only documentation and audit files; do not install into Minecraft.
+README.md
+ALPHA-TEST-MODSET.md
+mod-catalog.csv
+mods/README.md
