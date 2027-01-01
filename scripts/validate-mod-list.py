@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
 """Validate the Beyond the Workshop mod audit CSV.
 
-This script checks metadata completeness only. It does not download mods,
-verify upstream compatibility, inspect JARs, or grant redistribution rights.
+This checks metadata completeness only. It does not download mods, verify
+upstream compatibility, inspect JARs, or grant redistribution rights.
 """
 from __future__ import annotations
 
 import csv
-import hashlib
 import re
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,9 +19,9 @@ REQUIRED = {
     "status", "test_notes",
 }
 STATUSES = {"candidate", "reviewed", "tested", "accepted", "blocked"}
-SIDES = {"client", "server", "both"}
+SIDES = {"client", "server", "both", "unknown"}
 HEX64 = re.compile(r"^[0-9a-fA-F]{64}$")
-URL = re.compile(r"^https://\S+$")
+URL = re.compile(r"^https://\\S+$")
 
 
 def main() -> int:
@@ -39,10 +37,9 @@ def main() -> int:
         if missing:
             print("ERROR: missing columns: " + ", ".join(missing))
             return 2
-
-        seen: set[str] = set()
         rows = list(reader)
 
+    seen: set[str] = set()
     for line, row in enumerate(rows, start=2):
         item = (row.get("id") or "").strip()
         prefix = f"line {line}"
@@ -66,7 +63,7 @@ def main() -> int:
 
         side = (row.get("side") or "").strip().lower()
         if side and side not in SIDES:
-            errors.append(f"{prefix} ({item}): side must be client, server, or both")
+            errors.append(f"{prefix} ({item}): side must be client, server, both, or unknown")
 
         status = (row.get("status") or "").strip().lower()
         if status and status not in STATUSES:
@@ -81,10 +78,12 @@ def main() -> int:
             errors.append(f"{prefix} ({item}): loader must be neoforge")
 
         digest = (row.get("sha256") or "").strip()
-        if status in {"reviewed", "tested", "accepted"} and not HEX64.match(digest):
-            errors.append(f"{prefix} ({item}): reviewed/tested/accepted entries require a 64-char SHA-256")
+        if status in {"reviewed", "tested", "accepted"} and not HEX64.fullmatch(digest):
+            errors.append(f"{prefix} ({item}): reviewed/tested/accepted entries require a 64-character SHA-256")
 
         if status == "accepted":
+            if side == "unknown":
+                errors.append(f"{prefix} ({item}): accepted entries cannot have unknown runtime side")
             if (row.get("redistribution") or "").strip().lower() not in {
                 "allowed", "platform-download", "permission-granted"
             }:
