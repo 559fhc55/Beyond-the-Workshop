@@ -15,16 +15,18 @@
 - 完成 Alpha 0.1.0-alpha.1 的 Packwiz 锁定清单和 Modrinth `.mrpack` 自动构建。
 - 增加 Windows/Linux 原生 NeoForge 专用服务器安装引导脚本与服务器配置模板。
 - 增加 Alpha 测试计划和测试结果记录模板。
+- 发布 GitHub Pre-release `v0.1.0-alpha.1`，包含客户端 `.mrpack`、SHA-256 校验文件和服务端引导 ZIP。
+- 增加 CI 服务端安装冒烟测试：实际安装 NeoForge 和服务器侧模组，但不启动服务器或自动接受 EULA。
 - 锁定 NeoForge 21.1.247 作为 Alpha 测试构建，Packwiz CLI 固定到明确源码提交。
 
 ### Changed
 - 将约 600 个客户端模组 JAR 明确为规划目标上限，不作为必须凑齐的数量。
 - 明确 NeoForge 原生服务端为兼容基线，Arclight 仅在专项测试通过后采用。
-- 将项目阶段推进至 P1：Alpha 客户端包和服务器安装引导包已构建；Minecraft 实际运行测试尚未完成。
+- 将项目阶段推进至 P1：Alpha 客户端包和服务端引导包已发布；Minecraft 实际运行测试尚未完成。
 - 将 Realistic Tectonics 候选更新至 0.1.8，并将尚未确认的运行侧保留为 unknown。
 
 ### Notes
 - Packwiz 的 `pack.toml` / `index.toml` 已由 CI 生成并提交，索引哈希由 Packwiz 真实计算。
 - NeoForge 21.1.247 已锁定为 Alpha 测试目标，不代表已实测兼容。
 - 首批模组均为 candidate，未标记为 accepted；尚未完成同一实例的兼容性测试。
-- 当前有 Alpha `.mrpack` 和服务器安装引导 ZIP；尚无完整模组 JAR 集合、正式服务端发行包或稳定版。
+- 当前有 Alpha `.mrpack` 和服务器安装引导 ZIP；尚无完整模组集合、正式服务器发行版或稳定版。
